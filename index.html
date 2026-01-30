@@ -7546,7 +7546,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [157]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [161]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -7554,7 +7554,13 @@ a.anchor-link {
 
 <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">123</span><span class="p">)</span>
 
-<span class="n">dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2020-12-31"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">)</span>
+<span class="n">tickers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"AAPL"</span><span class="p">,</span> <span class="s2">"MSFT"</span><span class="p">]</span>
+<span class="n">periods</span> <span class="o">=</span> <span class="mi">36</span>
+<span class="n">fee_rate</span> <span class="o">=</span> <span class="mf">0.0015</span>
+
+
+<span class="n">dates</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="s2">"2020-12-31"</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="n">periods</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"ME"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span>
 
 
 <span class="c1"># Random walk function</span>
@@ -7565,7 +7571,6 @@ a.anchor-link {
 
 
 <span class="c1"># Portfolio positions</span>
-<span class="n">tickers</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"AAPL"</span><span class="p">,</span> <span class="s2">"MSFT"</span><span class="p">]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">create_rand_positions</span><span class="p">(</span><span class="n">mu</span><span class="p">,</span> <span class="n">sd</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
@@ -7578,14 +7583,13 @@ a.anchor-link {
 <span class="n">positions</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
 
 <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">tickers</span><span class="p">:</span>
-    <span class="n">positions</span><span class="p">[</span><span class="n">tick</span><span class="p">]</span> <span class="o">=</span> <span class="n">create_rand_positions</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">sd</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+    <span class="n">positions</span><span class="p">[</span><span class="n">tick</span><span class="p">]</span> <span class="o">=</span> <span class="n">create_rand_positions</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">sd</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">periods</span><span class="p">)</span>
 <span class="n">positions</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">dates</span>
 <span class="n">positions_beg</span> <span class="o">=</span> <span class="n">positions</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="c1"># print(positions_beg)</span>
 
 <span class="c1"># Transaction costs (Costs applied on turnover)</span>
 
-<span class="n">fee_rate</span> <span class="o">=</span> <span class="mf">0.0015</span>
 
 <span class="c1"># Turnover (assets that are traded)</span>
 <span class="n">turnover</span> <span class="o">=</span> <span class="p">(</span><span class="n">positions</span> <span class="o">-</span> <span class="n">positions_beg</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">bool</span><span class="p">)</span>
@@ -7598,7 +7602,7 @@ a.anchor-link {
 
 <span class="k">for</span> <span class="n">tick</span> <span class="ow">in</span> <span class="n">tickers</span><span class="p">:</span>
     <span class="n">asset_prices</span><span class="p">[</span><span class="n">tick</span><span class="p">]</span> <span class="o">=</span> <span class="n">random_walk</span><span class="p">(</span>
-        <span class="n">n_steps</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span>
+        <span class="n">n_steps</span><span class="o">=</span><span class="n">periods</span><span class="p">,</span>
         <span class="n">start_price</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span>
         <span class="n">mu</span><span class="o">=</span><span class="mf">0.14</span> <span class="o">/</span> <span class="mi">12</span><span class="p">,</span>
         <span class="n">sigma</span><span class="o">=</span><span class="mf">0.15</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span>
@@ -7619,7 +7623,7 @@ a.anchor-link {
 
 <span class="c1"># Benchmark returns</span>
 <span class="n">bm_prices</span> <span class="o">=</span> <span class="n">random_walk</span><span class="p">(</span>
-    <span class="n">n_steps</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">start_price</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mf">0.10</span> <span class="o">/</span> <span class="mi">12</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.12</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+    <span class="n">n_steps</span><span class="o">=</span><span class="n">periods</span><span class="p">,</span> <span class="n">start_price</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mf">0.10</span> <span class="o">/</span> <span class="mi">12</span><span class="p">,</span> <span class="n">sigma</span><span class="o">=</span><span class="mf">0.12</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
 <span class="p">)</span>
 <span class="n">bm_prices</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"SPY"</span><span class="p">:</span> <span class="n">bm_prices</span><span class="p">})</span>
 <span class="n">bm_prices</span><span class="o">.</span><span class="n">index</span> <span class="o">=</span> <span class="n">dates</span>
@@ -7646,15 +7650,73 @@ a.anchor-link {
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>6.5
+<pre>DatetimeIndex(['2020-12-31', '2021-01-31', '2021-02-28', '2021-03-31',
+               '2021-04-30', '2021-05-31', '2021-06-30', '2021-07-31',
+               '2021-08-31', '2021-09-30', '2021-10-31', '2021-11-30',
+               '2021-12-31', '2022-01-31', '2022-02-28', '2022-03-31',
+               '2022-04-30', '2022-05-31', '2022-06-30', '2022-07-31',
+               '2022-08-31', '2022-09-30', '2022-10-31', '2022-11-30',
+               '2022-12-31', '2023-01-31', '2023-02-28', '2023-03-31',
+               '2023-04-30', '2023-05-31', '2023-06-30', '2023-07-31',
+               '2023-08-31', '2023-09-30', '2023-10-31', '2023-11-30'],
+              dtype='datetime64[ns]', freq='ME')
+-10.9
 </pre>
 </div>
 </div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e2d8f224">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=068cbb7c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [164]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">prettytable</span><span class="w"> </span><span class="kn">import</span> <span class="n">PrettyTable</span>
+
+<span class="c1"># Create a summary table of portfolio performance metrics</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">PrettyTable</span><span class="p">()</span>
+<span class="n">table</span><span class="o">.</span><span class="n">field_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Metric"</span><span class="p">,</span> <span class="s2">"Value"</span><span class="p">]</span>
+<span class="n">table</span><span class="o">.</span><span class="n">add_row</span><span class="p">([</span><span class="s2">"Alpha (annualized)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">])</span>
+<span class="n">table</span><span class="o">.</span><span class="n">add_row</span><span class="p">([</span><span class="s2">"Tracking Error (annualized)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tracking_error</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">])</span>
+<span class="n">table</span><span class="o">.</span><span class="n">add_row</span><span class="p">([</span><span class="s2">"Active Ratio"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">active_ratio</span><span class="si">}</span><span class="s2">%"</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>C:\Users\aaron\AppData\Local\Temp\ipykernel_40384\1574832647.py:6: FutureWarning: 'M' is deprecated and will be removed in a future version, please use 'ME' instead.
-  dates = pd.date_range(start="2020-12-31", periods=500, freq="M")
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>+-----------------------------+--------+
+|            Metric           | Value  |
++-----------------------------+--------+
+|      Alpha (annualized)     | -0.018 |
+| Tracking Error (annualized) | 0.166  |
+|         Active Ratio        | -10.9% |
++-----------------------------+--------+
 </pre>
 </div>
 </div>
